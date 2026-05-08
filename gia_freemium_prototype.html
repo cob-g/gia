@@ -1,0 +1,968 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap');
+
+  body {
+    margin: 0;
+    background: #F5F0E8;
+    color: #1A1A18;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body.no-scroll { overflow: hidden; }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  .proto-page {
+    min-height: 100vh;
+    padding: 6.5rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .proto-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid #1A1A18;
+  }
+
+  .proto-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: #1A1A18;
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .proto-logo span {
+    font-family: 'Caveat', cursive;
+    font-size: 0.85rem;
+    color: #7A7570;
+    letter-spacing: 0;
+  }
+
+  .proto-nav-links {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+  }
+
+  .proto-nav-links a {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1A1A18;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .proto-nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 2px;
+    background: #FF5C3A;
+    transition: width 0.2s ease;
+  }
+
+  .proto-nav-links a:hover::after { width: 100%; }
+
+  .proto-nav-cta {
+    background: #FF5C3A;
+    color: #FFFEF9;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+  }
+
+  .proto-nav-cta::after { display: none; }
+  .proto-nav-cta:hover { background: #f57258; color: #000000; }
+
+  .proto-bg-text {
+    position: absolute;
+    top: 52%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(9rem, 20vw, 20rem);
+    color: #E2DDD4;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+    letter-spacing: 0.03em;
+  }
+
+  .proto-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 520px;
+    gap: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .proto-copy { padding-top: 1.5rem; }
+
+  .proto-kicker {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: #FF5C3A;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .proto-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 4.6vw, 4.5rem);
+    line-height: 0.95;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  .proto-lede {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #7A7570;
+    max-width: 420px;
+  }
+
+  .proto-pills {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .proto-pill {
+    border: 1.5px solid #1A1A18;
+    border-radius: 2px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #FFFEF9;
+    color: #1A1A18;
+  }
+
+  .proto-hand {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: #7A7570;
+    margin-top: 1rem;
+    transform: rotate(-1deg);
+  }
+
+  .proto-card { display: flex; justify-content: center; }
+
+  .gia-proto {
+    font-family: 'DM Sans', sans-serif;
+    background: #F5F0E8;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #1A1A18;
+    box-shadow: 8px 10px 0 #1A1A18;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .proto-hero {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid #DDD8CE;
+    position: relative;
+  }
+
+  .proto-label {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: #7A7570;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .proto-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: #1A1A18;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .proto-title .accent { color: #FF5C3A; }
+
+  .input-row {
+    display: flex;
+    gap: 0;
+  }
+
+  .handle-input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid #1A1A18;
+    border-right: none;
+    border-radius: 2px 0 0 2px;
+    background: #FFFEF9;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #1A1A18;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .handle-input:focus { border-color: #FF5C3A; }
+  .handle-input::placeholder { color: #AAA49E; }
+
+  .analyze-btn {
+    background: #1A1A18;
+    color: #C8F135;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 16px;
+    border: 1.5px solid #1A1A18;
+    border-radius: 0 2px 2px 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .analyze-btn:hover { background: #FF5C3A; border-color: #FF5C3A; }
+  .analyze-btn:disabled { background: #888; border-color: #888; cursor: not-allowed; }
+
+  .social-proof {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stars { color: #C9A84C; font-size: 12px; }
+  .proof-text { font-size: 12px; color: #7A7570; }
+  .proof-text strong { color: #1A1A18; }
+
+  /* LOADING STATE */
+  .loading-state {
+    padding: 2rem;
+    display: none;
+  }
+  .loading-bar-wrap {
+    background: #E2DDD4;
+    border-radius: 2px;
+    height: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .loading-bar {
+    height: 100%;
+    background: #1A1A18;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .loading-step {
+    font-size: 12px;
+    color: #AAA49E;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+  .loading-step.active { color: #1A1A18; font-weight: 500; }
+  .loading-step.done { color: #2D8B4E; }
+  .step-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #DDD8CE;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .loading-step.active .step-dot { background: #FF5C3A; }
+  .loading-step.done .step-dot { background: #2D8B4E; }
+
+  /* RESULT STATE */
+  .result-state {
+    display: none;
+  }
+
+  .result-header {
+    padding: 1.2rem 2rem;
+    background: #1A1A18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .result-handle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: #C8F135;
+    letter-spacing: 0.05em;
+  }
+  .result-badge {
+    background: #2D8B4E;
+    color: #C8F135;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* FREE INSIGHT */
+  .free-insight {
+    padding: 1.5rem 2rem;
+    border-bottom: 1.5px solid #1A1A18;
+    background: #FFFEF9;
+    position: relative;
+  }
+  .insight-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2D8B4E;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #2D8B4E;
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .insight-hook-score {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .score-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: #FF5C3A;
+    line-height: 1;
+  }
+  .score-denom {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: #AAA49E;
+    line-height: 1;
+  }
+  .score-label-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .score-metric-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7A7570;
+  }
+  .score-verdict {
+    font-size: 12px;
+    color: #1A1A18;
+    font-weight: 500;
+  }
+
+  .insight-body {
+    font-size: 13px;
+    color: #3D3A35;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .insight-body strong { color: #1A1A18; font-weight: 700; }
+  .insight-body .coral { color: #FF5C3A; font-weight: 700; }
+
+  .insight-bar-wrap {
+    background: #E2DDD4;
+    border-radius: 2px;
+    height: 6px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .insight-bar-fill {
+    height: 100%;
+    background: #FF5C3A;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 1s ease 0.5s;
+  }
+  .bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #AAA49E;
+    margin-bottom: 14px;
+  }
+
+  .free-tag {
+    display: inline-block;
+    background: #C8F135;
+    color: #1A1A18;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  /* LOCKED INSIGHTS */
+  .locked-section {
+    padding: 1.2rem 2rem 2rem;
+    background: #F5F0E8;
+  }
+  .locked-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .locked-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: #1A1A18;
+  }
+  .locked-count {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    color: #7A7570;
+  }
+
+  .locked-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .locked-card {
+    background: #FFFEF9;
+    border: 1px solid #DDD8CE;
+    border-radius: 3px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    filter: blur(0px);
+  }
+
+  .locked-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(245,240,232,0.75);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .lock-icon-wrap {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: #1A1A18;
+    width: 28px; height: 28px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .locked-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    z-index: 1;
+    flex: 1;
+  }
+  .locked-card-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #AAA49E;
+  }
+  .locked-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1A1A18;
+  }
+
+  .locked-icon {
+    width: 32px; height: 32px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  /* CTA UNLOCK */
+  .unlock-cta {
+    margin-top: 1.2rem;
+    background: #1A1A18;
+    border-radius: 3px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .unlock-copy {
+    flex: 1;
+  }
+  .unlock-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: #C8F135;
+    margin-bottom: 3px;
+    line-height: 1.1;
+  }
+  .unlock-sub {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.4;
+  }
+  .unlock-btn {
+    background: #C8F135;
+    color: #1A1A18;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .unlock-btn:hover { background: #FF5C3A; color: #FFFEF9; }
+
+  .reset-wrap {
+    padding: 0.8rem 2rem;
+    border-top: 1px solid #DDD8CE;
+    background: #FFFEF9;
+    text-align: center;
+  }
+  .reset-btn {
+    font-size: 11px;
+    color: #AAA49E;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  .reset-btn:hover { color: #FF5C3A; }
+
+  .unlock-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 26, 24, 0.86);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 20;
+  }
+
+  .unlock-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .unlock-panel {
+    background: #FFFEF9;
+    border: 1.5px solid #1A1A18;
+    box-shadow: 10px 12px 0 #1A1A18;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    width: min(420px, 90vw);
+    position: relative;
+  }
+
+  .unlock-panel::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1.5px dashed #1A1A18;
+    opacity: 0.2;
+  }
+
+  .unlock-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A7570;
+    margin-bottom: 6px;
+  }
+
+  .unlock-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 0.06em;
+    color: #1A1A18;
+    line-height: 1;
+  }
+
+  .unlock-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: #FF5C3A;
+    margin-top: 4px;
+  }
+
+  .unlock-bar {
+    background: #E2DDD4;
+    height: 6px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 1.1rem 0 0.6rem;
+  }
+
+  .unlock-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #C8F135;
+    transition: width 0.7s ease;
+  }
+
+  .unlock-note {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7A7570;
+  }
+
+  @media (max-width: 1024px) {
+    .proto-layout { grid-template-columns: 1fr; }
+    .proto-card { justify-content: flex-start; }
+    .proto-nav-links { display: none; }
+    .proto-page { padding-top: 6rem; }
+    .proto-bg-text { font-size: clamp(7rem, 24vw, 14rem); }
+  }
+
+  @media (max-width: 640px) {
+    .proto-page { padding: 5.5rem 1.5rem 3rem; }
+    .proto-nav { padding: 1rem 1.5rem; }
+    .proto-heading { font-size: clamp(2.4rem, 10vw, 3.4rem); }
+  }
+</style>
+
+<div class="proto-page">
+  <nav class="proto-nav">
+    <a href="index.html" class="proto-logo">GIA<span> by sofi AI</span></a>
+    <div class="proto-nav-links">
+      <a href="index.html#features">features</a>
+      <a href="index.html#pricing">pricing</a>
+      <a href="index.html#faq">faq</a>
+      <a href="index.html" class="proto-nav-cta">Back to main</a>
+    </div>
+  </nav>
+
+  <div class="proto-bg-text">GIA</div>
+
+  <main class="proto-layout">
+    <div class="proto-copy">
+      <span class="proto-kicker">free insight preview</span>
+      <h1 class="proto-heading">Drop a handle. Get a hook score in seconds.</h1>
+      <p class="proto-lede">This is the same first-step flow from the landing page. One handle in, one free insight out.</p>
+      <div class="proto-pills">
+        <span class="proto-pill">no login</span>
+        <span class="proto-pill">10 sec</span>
+        <span class="proto-pill">1 free insight</span>
+      </div>
+      <div class="proto-hand">built for Filipino creators</div>
+    </div>
+
+    <div class="proto-card">
+      <div class="gia-proto">
+
+  <div class="proto-hero" id="heroSection">
+    <span class="proto-label">✦ free insight preview</span>
+    <div class="proto-title">TURN YOUR <span class="accent">COMMENTS</span> INTO VIRAL SCRIPTS.</div>
+    <div class="input-row">
+      <input class="handle-input" id="handleInput" placeholder="@your_tiktok_handle" maxlength="40" />
+      <button class="analyze-btn" id="analyzeBtn" onclick="startAnalysis()">Analyze My TikTok ✦</button>
+    </div>
+    <div class="social-proof">
+      <span class="stars">★★★★★</span>
+      <span class="proof-text"><strong>4.9/5</strong> from 200+ creators</span>
+    </div>
+  </div>
+
+  <div class="loading-state" id="loadingState">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.06em;color:#7A7570;margin-bottom:12px;">GIA IS READING YOUR ACCOUNT...</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar" id="loadingBar"></div>
+    </div>
+    <div class="loading-steps" id="loadingSteps">
+      <div class="loading-step" id="ls1"><span class="step-dot"></span> Pulling your recent videos</div>
+      <div class="loading-step" id="ls2"><span class="step-dot"></span> Scoring your hooks</div>
+      <div class="loading-step" id="ls3"><span class="step-dot"></span> Reading comment patterns</div>
+      <div class="loading-step" id="ls4"><span class="step-dot"></span> Generating your free insight</div>
+    </div>
+  </div>
+
+  <div class="result-state" id="resultState">
+    <div class="result-header">
+      <div class="result-handle" id="resultHandle">@sample_creator</div>
+      <div class="result-badge">1 FREE INSIGHT READY</div>
+    </div>
+
+    <div class="free-insight">
+      <div class="insight-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Free insight unlocked
+      </div>
+
+      <div class="insight-hook-score">
+        <div class="score-big" id="hookScoreDisplay">4.2</div>
+        <div class="score-denom">/10</div>
+        <div class="score-label-block">
+          <div class="score-metric-name">Top Hook Score</div>
+          <div class="score-verdict" id="hookVerdict">Below average</div>
+        </div>
+      </div>
+
+      <div class="insight-body" id="insightBody">
+        Your most-viewed video opened with a <strong>complaint hook</strong> — but your top comment section is <span class="coral">full of people asking for solutions</span>, not validation. That mismatch is costing you saves.
+      </div>
+
+      <div class="insight-bar-wrap">
+        <div class="insight-bar-fill" id="hookBar"></div>
+      </div>
+      <div class="bar-labels"><span>0</span><span>Your score</span><span>10</span></div>
+
+      <span class="free-tag">✓ Free</span>
+    </div>
+
+    <div class="locked-section">
+      <div class="locked-header">
+        <div class="locked-title">4 MORE INSIGHTS WAITING</div>
+        <div class="locked-count">unlock to reveal →</div>
+      </div>
+
+      <div class="locked-cards" id="lockedCards">
+        <div class="locked-card">
+          <div class="locked-icon" style="background:#E2DDD4;color:#7A7570;">C</div>
+          <div class="locked-card-inner">
+            <div class="locked-card-type">Comment Intelligence</div>
+            <div class="locked-card-title">Your top content request (14 people asking the same thing)</div>
+          </div>
+          <div class="lock-icon-wrap"><i class="ti ti-lock" style="color:#C8F135;font-size:14px;"></i></div>
+        </div>
+        <div class="locked-card">
+          <div class="locked-icon" style="background:#E2DDD4;color:#7A7570;">P</div>
+          <div class="locked-card-inner">
+            <div class="locked-card-type">Pattern Detection</div>
+            <div class="locked-card-title">Which hook type gets you 2.4x more saves</div>
+          </div>
+          <div class="lock-icon-wrap"><i class="ti ti-lock" style="color:#C8F135;font-size:14px;"></i></div>
+        </div>
+        <div class="locked-card">
+          <div class="locked-icon" style="background:#E2DDD4;color:#7A7570;">5</div>
+          <div class="locked-card-inner">
+            <div class="locked-card-type">Content Roadmap</div>
+            <div class="locked-card-title">5 ready-to-film ideas with full hook scripts</div>
+          </div>
+          <div class="lock-icon-wrap"><i class="ti ti-lock" style="color:#C8F135;font-size:14px;"></i></div>
+        </div>
+        <div class="locked-card">
+          <div class="locked-icon" style="background:#E2DDD4;color:#7A7570;">A</div>
+          <div class="locked-card-inner">
+            <div class="locked-card-type">Account Health Score</div>
+            <div class="locked-card-title">Your full GIA score + live dashboard access</div>
+          </div>
+          <div class="lock-icon-wrap"><i class="ti ti-lock" style="color:#C8F135;font-size:14px;"></i></div>
+        </div>
+      </div>
+
+      <div class="unlock-cta">
+        <div class="unlock-copy">
+          <div class="unlock-headline">UNLOCK YOUR FULL REPORT</div>
+          <div class="unlock-sub">dashboard + PDF + 5 content briefs — delivered in 24hrs</div>
+        </div>
+        <button class="unlock-btn" onclick="handleUnlock()">Get Full Report →</button>
+      </div>
+    </div>
+
+    <div class="reset-wrap">
+      <button class="reset-btn" onclick="resetProto()">↩ try a different handle</button>
+    </div>
+  </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="unlock-overlay" id="unlockOverlay" aria-hidden="true">
+    <div class="unlock-panel">
+      <div class="unlock-kicker">access granted</div>
+      <div class="unlock-title">Full Report</div>
+      <div class="unlock-sub" id="unlockHandle">for @you</div>
+      <div class="unlock-bar"><div class="unlock-bar-fill" id="unlockBar"></div></div>
+      <div class="unlock-note">unlocking your dashboard</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const handles = [
+  { handle: null, score: 4.2, verdict: 'Below average', body: 'Your most-viewed video opened with a <strong>complaint hook</strong> — but your top comment section is <span class="coral">full of people asking for solutions</span>, not validation. That mismatch is costing you saves.', barW: 42 },
+  { handle: null, score: 7.8, verdict: 'Strong performer', body: 'Your <strong>myth challenge hooks</strong> are doing the heavy lifting — they average <span class="coral">2.4x more saves</span> than your other formats. Your audience loves being proven wrong about something they believed.', barW: 78 },
+  { handle: null, score: 5.5, verdict: 'Average', body: 'Your hooks are <strong>descriptive, not provocative</strong>. You\'re telling people what the video is about — but not giving them a reason to watch it. One tweak to your first 3 seconds could change everything.', barW: 55 },
+  { handle: null, score: 9.1, verdict: 'Top 5% of creators', body: 'That <strong>cliffhanger hook</strong> on your pinned video? Pure gold — <span class="coral">saves are 3x your account average</span>. Your audience is completion-obsessed. GIA found 14 comments asking for the exact follow-up video.', barW: 91 },
+];
+
+let currentHandle = null;
+
+function startAnalysis() {
+  const input = document.getElementById('handleInput');
+  let handle = input.value.trim();
+  if (!handle) { input.focus(); input.style.borderColor = '#FF5C3A'; return; }
+  if (!handle.startsWith('@')) handle = '@' + handle;
+
+  document.getElementById('heroSection').style.display = 'none';
+  document.getElementById('loadingState').style.display = 'block';
+
+  const bar = document.getElementById('loadingBar');
+  const steps = ['ls1','ls2','ls3','ls4'];
+  const durations = [600, 500, 700, 500];
+  let progress = 0;
+  let stepIndex = 0;
+
+  function runStep(i) {
+    if (i >= steps.length) {
+      setTimeout(() => showResult(handle), 200);
+      return;
+    }
+    document.getElementById(steps[i]).classList.add('active');
+    progress = ((i + 1) / steps.length) * 100;
+    bar.style.width = progress + '%';
+    setTimeout(() => {
+      document.getElementById(steps[i]).classList.remove('active');
+      document.getElementById(steps[i]).classList.add('done');
+      runStep(i + 1);
+    }, durations[i]);
+  }
+
+  runStep(0);
+}
+
+function showResult(handle) {
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('resultState').style.display = 'block';
+
+  currentHandle = handle;
+
+  const data = handles[Math.floor(Math.random() * handles.length)];
+
+  document.getElementById('resultHandle').textContent = handle;
+  document.getElementById('hookScoreDisplay').textContent = data.score.toFixed(1);
+  document.getElementById('hookVerdict').textContent = data.verdict;
+  document.getElementById('insightBody').innerHTML = data.body;
+
+  setTimeout(() => {
+    document.getElementById('hookBar').style.width = data.barW + '%';
+  }, 100);
+}
+
+function handleUnlock() {
+  const overlay = document.getElementById('unlockOverlay');
+  const bar = document.getElementById('unlockBar');
+  const handleEl = document.getElementById('unlockHandle');
+  const input = document.getElementById('handleInput');
+  const raw = currentHandle || (input ? input.value.trim() : '');
+  const handle = raw ? (raw.startsWith('@') ? raw : '@' + raw) : '@creator';
+
+  if (handleEl) handleEl.textContent = 'for ' + handle;
+  if (bar) bar.style.width = '0%';
+  if (overlay) overlay.classList.add('show');
+  document.body.classList.add('no-scroll');
+
+  requestAnimationFrame(() => {
+    if (bar) bar.style.width = '100%';
+  });
+
+  setTimeout(() => {
+    const targetUrl = new URL('gia_full_report_screen.html', window.location.href);
+    targetUrl.searchParams.set('handle', handle);
+    window.location.href = targetUrl.toString();
+  }, 850);
+}
+
+function resetProto() {
+  document.getElementById('resultState').style.display = 'none';
+  document.getElementById('heroSection').style.display = 'block';
+  document.getElementById('handleInput').value = '';
+  document.getElementById('handleInput').style.borderColor = '#1A1A18';
+  document.getElementById('hookBar').style.width = '0%';
+  document.getElementById('loadingBar').style.width = '0%';
+  currentHandle = null;
+  ['ls1','ls2','ls3','ls4'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('active','done');
+  });
+}
+
+const urlHandle = new URLSearchParams(window.location.search).get('handle');
+if (urlHandle) {
+  const input = document.getElementById('handleInput');
+  if (input) {
+    input.value = urlHandle;
+    startAnalysis();
+  }
+}
+</script>

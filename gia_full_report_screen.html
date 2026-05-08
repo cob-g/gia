@@ -1,0 +1,586 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@600;700&display=swap');
+
+  body {
+    margin: 0;
+    background: #F5F0E8;
+    color: #1A1A18;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .report-page {
+    min-height: 100vh;
+    padding: 6.5rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .report-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid #1A1A18;
+  }
+
+  .report-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: #1A1A18;
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .report-logo span {
+    font-family: 'Caveat', cursive;
+    font-size: 0.85rem;
+    color: #7A7570;
+    letter-spacing: 0;
+  }
+
+  .report-nav-links {
+    display: flex;
+    gap: 1.6rem;
+    align-items: center;
+  }
+
+  .report-nav-links a {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1A1A18;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .report-nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 2px;
+    background: #FF5C3A;
+    transition: width 0.2s ease;
+  }
+
+  .report-nav-links a:hover::after { width: 100%; }
+
+  .report-nav-cta {
+    background: #FF5C3A;
+    color: #FFFEF9;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    border: 1.5px solid #1A1A18;
+    box-shadow: 2px 2px 0 #1A1A18;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .report-nav-cta::after { display: none; }
+  .report-nav-cta:hover { background: #f36c50; color: #000000; }
+
+  .report-bg-text {
+    position: absolute;
+    top: 52%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(9rem, 20vw, 20rem);
+    color: #E2DDD4;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+    letter-spacing: 0.03em;
+  }
+
+  .report-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    position: relative;
+    z-index: 2;
+    align-items: start;
+    justify-items: center;
+  }
+
+  .report-card { display: flex; justify-content: center; }
+
+  .rp {
+    font-family:'DM Sans',sans-serif;
+    background:#F5F0E8;
+    border-radius:12px;
+    overflow:hidden;
+    border:1.5px solid #1A1A18;
+    box-shadow: 8px 10px 0 #1A1A18;
+    width: 100%;
+    max-width: 920px;
+  }
+
+  /* TOP BAR */
+  .rp-topbar { background:#1A1A18; padding:10px 20px; display:flex; align-items:center; justify-content:space-between; }
+  .rp-topbar-logo { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:0.05em; color:#C8F135; }
+  .rp-topbar-handle { font-size:12px; color:#666; font-weight:500; }
+  .rp-topbar-badge { background:#2D8B4E; color:#C8F135; font-size:10px; font-weight:700; letter-spacing:0.1em; padding:4px 10px; border-radius:2px; text-transform:uppercase; }
+
+  /* REVEAL BANNER */
+  .rp-reveal { background:#C8F135; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:1.5px solid #1A1A18; }
+  .rp-reveal-left { display:flex; align-items:center; gap:10px; }
+  .rp-reveal-icon { background:#1A1A18; color:#C8F135; font-size:16px; width:32px; height:32px; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+  .rp-reveal-text { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.04em; color:#1A1A18; }
+  .rp-reveal-sub { font-size:11px; color:#3A3A18; margin-top:1px; }
+  .rp-reveal-hand { font-family:'Caveat',cursive; font-size:14px; color:#3A3A18; transform:rotate(-1deg); display:block; }
+
+  /* SCORE HERO */
+  .rp-score-hero { padding:20px; background:#FFFEF9; border-bottom:1px solid #DDD8CE; display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; }
+  .rp-gia-score { text-align:center; }
+  .rp-gia-num { font-family:'Bebas Neue',sans-serif; font-size:72px; color:#FF5C3A; line-height:1; }
+  .rp-gia-label { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#AAA49E; }
+  .rp-score-divider { width:1px; background:#E2DDD4; align-self:stretch; }
+  .rp-mini-scores { display:flex; flex-direction:column; gap:10px; flex:1; padding:0 4px; }
+  .rp-mini-row { display:flex; align-items:center; gap:10px; }
+  .rp-mini-label { font-size:11px; color:#7A7570; width:100px; flex-shrink:0; }
+  .rp-mini-bar-wrap { flex:1; background:#E2DDD4; border-radius:1px; height:5px; overflow:hidden; }
+  .rp-mini-bar { height:100%; border-radius:1px; transition:width 1.2s ease; }
+  .rp-mini-val { font-family:'Bebas Neue',sans-serif; font-size:16px; color:#1A1A18; width:36px; text-align:right; }
+  .rp-share-btn { background:#1A1A18; color:#C8F135; font-family:'DM Sans',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:8px 12px; border:none; border-radius:2px; cursor:pointer; align-self:flex-start; white-space:nowrap; transition:background 0.2s; }
+  .rp-share-btn:hover { background:#FF5C3A; }
+
+  /* TABS */
+  .rp-tabs { display:flex; border-bottom:1.5px solid #1A1A18; background:#F5F0E8; }
+  .rp-tab { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:12px 16px; background:none; border:none; border-right:1px solid #DDD8CE; cursor:pointer; color:#AAA49E; transition:all 0.2s; flex:1; }
+  .rp-tab.active { background:#FFFEF9; color:#1A1A18; border-bottom:2px solid #FF5C3A; margin-bottom:-2px; }
+  .rp-tab:hover:not(.active) { color:#1A1A18; }
+
+  /* PANEL */
+  .rp-panel { display:none; }
+  .rp-panel.active { display:block; }
+
+  /* HOOKS PANEL */
+  .rp-section { padding:16px 20px; border-bottom:1px solid #E2DDD4; }
+  .rp-section-label { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#7A7570; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .rp-section-label::after { content:''; flex:1; height:1px; background:#E2DDD4; }
+
+  .hook-card { background:#FFFEF9; border:1px solid #DDD8CE; border-radius:3px; padding:12px 14px; margin-bottom:8px; position:relative; }
+  .hook-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .hook-score-pill { font-family:'Bebas Neue',sans-serif; font-size:20px; color:#FFFEF9; background:#FF5C3A; padding:2px 10px; border-radius:2px; flex-shrink:0; line-height:1.3; }
+  .hook-score-pill.good { background:#2D8B4E; }
+  .hook-score-pill.mid { background:#C9A84C; }
+  .hook-text { font-size:12px; color:#1A1A18; font-weight:500; line-height:1.5; flex:1; font-style:italic; }
+  .hook-why { font-size:11px; color:#7A7570; line-height:1.5; margin-bottom:8px; }
+  .hook-why strong { color:#FF5C3A; }
+  .hook-rewrite { background:#E8F4EA; border-left:2px solid #2D8B4E; padding:8px 10px; border-radius:0 3px 3px 0; font-size:11px; color:#1A3A20; line-height:1.5; }
+  .hook-rewrite-label { font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#2D8B4E; margin-bottom:3px; }
+
+  /* COMMENTS PANEL */
+  .comment-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .comment-cat { background:#FFFEF9; border:1px solid #DDD8CE; border-radius:3px; padding:12px; }
+  .comment-cat-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .comment-cat-name { font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
+  .comment-pct { font-family:'Bebas Neue',sans-serif; font-size:22px; }
+  .comment-bar { background:#E2DDD4; border-radius:1px; height:4px; margin-bottom:8px; overflow:hidden; }
+  .comment-bar-fill { height:100%; border-radius:1px; transition:width 1.3s ease; }
+  .comment-example { font-size:11px; color:#7A7570; font-style:italic; line-height:1.4; }
+
+  .top-request { background:#1A1A18; border-radius:3px; padding:14px; margin-top:8px; }
+  .top-request-label { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#666; margin-bottom:6px; }
+  .top-request-text { font-family:'Bebas Neue',sans-serif; font-size:18px; color:#C8F135; letter-spacing:0.03em; line-height:1.2; margin-bottom:4px; }
+  .top-request-sub { font-size:11px; color:#888; }
+
+  /* CONTENT IDEAS PANEL */
+  .idea-card { background:#FFFEF9; border:1px solid #DDD8CE; border-radius:3px; padding:12px 14px; margin-bottom:8px; }
+  .idea-num { font-family:'Bebas Neue',sans-serif; font-size:13px; color:#FF5C3A; letter-spacing:0.05em; margin-bottom:4px; }
+  .idea-title { font-size:13px; font-weight:700; color:#1A1A18; margin-bottom:6px; line-height:1.4; }
+  .idea-hook-label { font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#7A7570; margin-bottom:3px; }
+  .idea-hook { font-size:11px; color:#3D3A35; background:#F5F0E8; border-radius:2px; padding:7px 10px; line-height:1.5; font-style:italic; }
+  .idea-hook strong { color:#FF5C3A; }
+  .idea-tags { display:flex; gap:5px; margin-top:8px; flex-wrap:wrap; }
+  .idea-tag { font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:3px 7px; border-radius:2px; }
+  .tag-lime { background:#C8F135; color:#1A1A18; }
+  .tag-coral { background:#FF5C3A; color:#FFFEF9; }
+  .tag-ink { background:#1A1A18; color:#C8F135; }
+
+  /* STORY CARD */
+  .story-card-wrap { padding:16px 20px; }
+  .story-card { background:#1A1A18; border-radius:6px; padding:20px; text-align:center; position:relative; overflow:hidden; }
+  .story-card::before { content:'GIA'; position:absolute; font-family:'Bebas Neue',sans-serif; font-size:100px; color:rgba(255,255,255,0.03); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+  .sc-handle { font-family:'Bebas Neue',sans-serif; font-size:18px; color:#C8F135; letter-spacing:0.05em; margin-bottom:14px; }
+  .sc-score-row { display:flex; justify-content:center; gap:20px; margin-bottom:14px; }
+  .sc-metric { text-align:center; }
+  .sc-metric-val { font-family:'Bebas Neue',sans-serif; font-size:36px; color:#FF5C3A; line-height:1; }
+  .sc-metric-val.lime { color:#C8F135; }
+  .sc-metric-label { font-size:9px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#666; margin-top:2px; }
+  .sc-divider { width:1px; background:#2A2A27; }
+  .sc-insight { background:#0D0D0C; border-radius:3px; padding:10px 12px; font-size:11px; color:#888; line-height:1.5; margin-bottom:12px; }
+  .sc-insight strong { color:#C8F135; }
+  .sc-footer { display:flex; justify-content:space-between; align-items:center; }
+  .sc-brand { font-family:'Bebas Neue',sans-serif; font-size:13px; color:#666; letter-spacing:0.06em; }
+  .sc-download { background:#C8F135; color:#1A1A18; font-family:'DM Sans',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:7px 12px; border:none; border-radius:2px; cursor:pointer; transition:background 0.2s; }
+  .sc-download:hover { background:#FF5C3A; color:#FFFEF9; }
+
+  .ask-gia-btn { display:block; width:calc(100% - 40px); margin:0 20px 16px; background:#F5F0E8; border:1.5px dashed #DDD8CE; border-radius:3px; padding:12px; text-align:center; cursor:pointer; font-family:'Caveat',cursive; font-size:16px; color:#7A7570; transition:all 0.2s; }
+  .ask-gia-btn:hover { border-color:#FF5C3A; color:#FF5C3A; background:#FFFEF9; }
+
+  @media (max-width: 1024px) {
+    .report-layout { grid-template-columns: 1fr; }
+    .report-card { justify-content: flex-start; }
+    .report-nav-links { display: none; }
+    .report-page { padding-top: 6rem; }
+    .report-bg-text { font-size: clamp(7rem, 24vw, 14rem); }
+  }
+
+  @media (max-width: 640px) {
+    .report-page { padding: 5.5rem 1.5rem 3rem; }
+    .report-nav { padding: 1rem 1.5rem; }
+    .report-heading { font-size: clamp(2.4rem, 10vw, 3.6rem); }
+  }
+</style>
+
+<h2 class="sr-only">GIA full report screen — shows the post-payment dashboard with hook scores, comment analysis, content ideas, and a shareable story card</h2>
+
+<div class="report-page">
+
+  <nav class="report-nav">
+    <a href="index.html" class="report-logo">GIA<span> by sofi AI</span></a>
+    <div class="report-nav-links">
+      <a href="index.html#features">features</a>
+      <a href="index.html#pricing">pricing</a>
+      <a href="index.html#faq">faq</a>
+      <a href="index.html" class="report-nav-cta">Back to main</a>
+    </div>
+  </nav>
+
+  <div class="report-bg-text">GIA</div>
+
+  <main class="report-layout">
+    <div class="report-card">
+      <div class="rp" id="reportRoot">
+
+  <div class="rp-topbar">
+    <div class="rp-topbar-logo">GIA</div>
+    <div class="rp-topbar-handle" id="topHandle">@marco_creates · Deep Dive Report</div>
+    <div class="rp-topbar-badge">Full Report</div>
+  </div>
+
+  <div class="rp-reveal">
+    <div class="rp-reveal-left">
+      <div class="rp-reveal-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+      <div>
+        <div class="rp-reveal-text">YOUR FULL REPORT IS READY</div>
+        <div class="rp-reveal-sub">30 videos analyzed · 847 comments read · delivered in 18 hrs</div>
+      </div>
+    </div>
+    <span class="rp-reveal-hand">she read everything 👀</span>
+  </div>
+
+  <div class="rp-score-hero">
+    <div class="rp-gia-score">
+      <div class="rp-gia-num" id="giaScoreNum">84</div>
+      <div class="rp-gia-label">GIA Score</div>
+    </div>
+    <div class="rp-score-divider"></div>
+    <div class="rp-mini-scores">
+      <div class="rp-mini-row">
+        <div class="rp-mini-label">Hook avg</div>
+        <div class="rp-mini-bar-wrap"><div class="rp-mini-bar" style="width:0%;background:#FF5C3A;" id="bar1"></div></div>
+        <div class="rp-mini-val">7.6</div>
+      </div>
+      <div class="rp-mini-row">
+        <div class="rp-mini-label">Save rate</div>
+        <div class="rp-mini-bar-wrap"><div class="rp-mini-bar" style="width:0%;background:#2D8B4E;" id="bar2"></div></div>
+        <div class="rp-mini-val">68%</div>
+      </div>
+      <div class="rp-mini-row">
+        <div class="rp-mini-label">Comment quality</div>
+        <div class="rp-mini-bar-wrap"><div class="rp-mini-bar" style="width:0%;background:#C9A84C;" id="bar3"></div></div>
+        <div class="rp-mini-val">74%</div>
+      </div>
+      <div class="rp-mini-row">
+        <div class="rp-mini-label">Consistency</div>
+        <div class="rp-mini-bar-wrap"><div class="rp-mini-bar" style="width:0%;background:#1A1A18;" id="bar4"></div></div>
+        <div class="rp-mini-val">B+</div>
+      </div>
+    </div>
+    <button class="rp-share-btn" onclick="handleShare()">Share Score ↗</button>
+  </div>
+
+  <div class="rp-tabs">
+    <button class="rp-tab active" onclick="switchTab('hooks',this)">Hooks</button>
+    <button class="rp-tab" onclick="switchTab('comments',this)">Comments</button>
+    <button class="rp-tab" onclick="switchTab('ideas',this)">5 Ideas</button>
+    <button class="rp-tab" onclick="switchTab('card',this)">Story Card</button>
+  </div>
+
+  <!-- HOOKS -->
+  <div class="rp-panel active" id="panel-hooks">
+    <div class="rp-section">
+      <div class="rp-section-label">Your top 3 hooks — scored</div>
+
+      <div class="hook-card">
+        <div class="hook-card-top">
+          <div class="hook-text">"I can't believe I wasted 2 years doing this before realizing..."</div>
+          <div class="hook-score-pill good">8.9</div>
+        </div>
+        <div class="hook-why">Works because: <strong>opens a loop the brain can't close</strong>. Curiosity + mild shame = your audience stays to the end to self-diagnose.</div>
+        <div class="hook-rewrite">
+          <div class="hook-rewrite-label">GIA says: use this format again with</div>
+          "I spent 3 years building the wrong audience before someone told me this..."
+        </div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-card-top">
+          <div class="hook-text">"Here's what nobody tells you about growing on TikTok"</div>
+          <div class="hook-score-pill mid">5.1</div>
+        </div>
+        <div class="hook-why">Problem: <strong>oversaturated format — 40K+ videos use this exact phrase</strong>. Your audience has seen it. The pattern match triggers skip.</div>
+        <div class="hook-rewrite">
+          <div class="hook-rewrite-label">Rewrite →</div>
+          "TikTok's algorithm is actively punishing this mistake — and I made it for 8 months"
+        </div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-card-top">
+          <div class="hook-text">"Stop using this type of content if you want to grow"</div>
+          <div class="hook-score-pill" style="background:#FF5C3A;">3.4</div>
+        </div>
+        <div class="hook-why">Problem: <strong>complaint framing with no stakes</strong>. No one knows what type of content. The viewer has no skin in the game. Saves dropped 40% on this video.</div>
+        <div class="hook-rewrite">
+          <div class="hook-rewrite-label">Rewrite →</div>
+          "I deleted 12 videos after GIA showed me they were actively killing my account. Here's what she found."
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENTS -->
+  <div class="rp-panel" id="panel-comments">
+    <div class="rp-section">
+      <div class="rp-section-label">847 comments categorized</div>
+
+      <div class="comment-grid">
+        <div class="comment-cat">
+          <div class="comment-cat-header">
+            <div class="comment-cat-name" style="color:#C9A84C;">Content Requests</div>
+            <div class="comment-pct" style="color:#C9A84C;">41%</div>
+          </div>
+          <div class="comment-bar"><div class="comment-bar-fill" style="width:0%;background:#C9A84C;" id="cb1"></div></div>
+          <div class="comment-example">"can you do one about starting with zero capital?" · 14 similar</div>
+        </div>
+        <div class="comment-cat">
+          <div class="comment-cat-header">
+            <div class="comment-cat-name" style="color:#2D8B4E;">Validation</div>
+            <div class="comment-pct" style="color:#2D8B4E;">28%</div>
+          </div>
+          <div class="comment-bar"><div class="comment-bar-fill" style="width:0%;background:#2D8B4E;" id="cb2"></div></div>
+          <div class="comment-example">"this is exactly what I needed to hear today" · your top save driver</div>
+        </div>
+        <div class="comment-cat">
+          <div class="comment-cat-header">
+            <div class="comment-cat-name" style="color:#7A7570;">Questions</div>
+            <div class="comment-pct" style="color:#7A7570;">19%</div>
+          </div>
+          <div class="comment-bar"><div class="comment-bar-fill" style="width:0%;background:#AAA49E;" id="cb3"></div></div>
+          <div class="comment-example">"what app do you use for this?" · unanswered = lost saves</div>
+        </div>
+        <div class="comment-cat">
+          <div class="comment-cat-header">
+            <div class="comment-cat-name" style="color:#FF5C3A;">Objections</div>
+            <div class="comment-pct" style="color:#FF5C3A;">12%</div>
+          </div>
+          <div class="comment-bar"><div class="comment-bar-fill" style="width:0%;background:#FF5C3A;" id="cb4"></div></div>
+          <div class="comment-example">"this only works if you already have capital" · film the rebuttal</div>
+        </div>
+      </div>
+
+      <div class="top-request">
+        <div class="top-request-label">Top content request — 14 people asking</div>
+        <div class="top-request-text">"PAANO MAG-NEGOSYO NG PHP 5K PABABA"</div>
+        <div class="top-request-sub">open with the exact words they used — they'll feel seen. that's your save.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDEAS -->
+  <div class="rp-panel" id="panel-ideas">
+    <div class="rp-section">
+      <div class="rp-section-label">5 ready-to-film ideas — pulled from your comments</div>
+
+      <div class="idea-card">
+        <div class="idea-num">IDEA 01 · HIGHEST PRIORITY</div>
+        <div class="idea-title">Mag-negosyo ng PHP 5K: The Zero-to-Launch Breakdown</div>
+        <div class="idea-hook-label">Hook script</div>
+        <div class="idea-hook">"<strong>14 of you asked the same question in my comments</strong>, so I'm just going to answer it right now — here's exactly how I'd start a business with only PHP 5,000..."</div>
+        <div class="idea-tags">
+          <span class="idea-tag tag-lime">14 comment requests</span>
+          <span class="idea-tag tag-coral">High save potential</span>
+        </div>
+      </div>
+
+      <div class="idea-card">
+        <div class="idea-num">IDEA 02</div>
+        <div class="idea-title">I Tested 3 "Low Capital" Business Ideas — Here's What Actually Made Money</div>
+        <div class="idea-hook-label">Hook script</div>
+        <div class="idea-hook">"I spent 90 days testing the 3 most recommended <strong>low-capital business ideas on TikTok</strong>. One made money in week one. One was a scam. One surprised me."</div>
+        <div class="idea-tags">
+          <span class="idea-tag tag-lime">Myth challenge format</span>
+          <span class="idea-tag tag-ink">Your best hook type</span>
+        </div>
+      </div>
+
+      <div class="idea-card">
+        <div class="idea-num">IDEA 03</div>
+        <div class="idea-title">Answer the Top Objection: "This Only Works If You Have Capital"</div>
+        <div class="idea-hook-label">Hook script</div>
+        <div class="idea-hook">"Someone commented '<strong>this only works if you already have capital</strong>' and I want to prove them wrong — live, on camera, in this video."</div>
+        <div class="idea-tags">
+          <span class="idea-tag tag-coral">Rebuttal format</span>
+          <span class="idea-tag tag-lime">Turns objection → content</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- STORY CARD -->
+  <div class="rp-panel" id="panel-card">
+    <div class="story-card-wrap">
+      <div class="story-card">
+        <div class="sc-handle" id="scHandle">@marco_creates</div>
+        <div class="sc-score-row">
+          <div class="sc-metric">
+            <div class="sc-metric-val">84</div>
+            <div class="sc-metric-label">GIA Score</div>
+          </div>
+          <div class="sc-divider"></div>
+          <div class="sc-metric">
+            <div class="sc-metric-val lime">7.6</div>
+            <div class="sc-metric-label">Hook avg</div>
+          </div>
+          <div class="sc-divider"></div>
+          <div class="sc-metric">
+            <div class="sc-metric-val" style="color:#C9A84C;">41%</div>
+            <div class="sc-metric-label">Content requests</div>
+          </div>
+        </div>
+        <div class="sc-insight">
+          GIA said: <strong>"your myth challenge hooks average 2.4× more saves"</strong> — and 14 commenters are asking the same question right now.
+        </div>
+        <div class="sc-footer">
+          <div class="sc-brand">GIA BY SOFI AI</div>
+          <button class="sc-download" onclick="handleDownload()">Download Card ↓</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="ask-gia-btn" onclick="handleAskGia()">
+    💬 ask GIA a follow-up question about your report...
+  </button>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.rp-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.rp-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'comments') animateCommentBars();
+}
+
+function animateCommentBars() {
+  const bars = [
+    { id:'cb1', w:41 }, { id:'cb2', w:28 },
+    { id:'cb3', w:19 }, { id:'cb4', w:12 }
+  ];
+  bars.forEach((b, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(b.id);
+      if (el) el.style.width = b.w + '%';
+    }, i * 100);
+  });
+}
+    if (bgText) {
+      window.addEventListener('scroll', () => {
+        bgText.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.12}px))`;
+      }, { passive: true });
+    }
+
+function animateScoreBars() {
+  const bars = [
+    { id:'bar1', w:76 }, { id:'bar2', w:68 },
+    { id:'bar3', w:74 }, { id:'bar4', w:78 }
+  ];
+  setTimeout(() => {
+    bars.forEach((b, i) => {
+      setTimeout(() => {
+        const el = document.getElementById(b.id);
+        if (el) el.style.width = b.w + '%';
+      }, i * 120);
+    });
+  }, 300);
+}
+
+function handleShare() {
+  sendPrompt('Love the story card concept — can you show me what the shareable Instagram story card would look like as a full-screen mockup?');
+}
+
+function handleDownload() {
+  sendPrompt('How would the download flow work for the story card — and should we add a "your friends will want one" referral loop after download?');
+}
+
+function handleAskGia() {
+  sendPrompt('What should the "ask GIA a follow-up" chat experience look like inside the report?');
+}
+
+animateScoreBars();
+
+const urlHandle = new URLSearchParams(window.location.search).get('handle');
+if (urlHandle) {
+  const handle = urlHandle.startsWith('@') ? urlHandle : '@' + urlHandle;
+  const topHandle = document.getElementById('topHandle');
+  const scHandle = document.getElementById('scHandle');
+  if (topHandle) topHandle.textContent = handle + ' · Deep Dive Report';
+  if (scHandle) scHandle.textContent = handle;
+}
+</script>

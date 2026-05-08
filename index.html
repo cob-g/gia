@@ -1,0 +1,1914 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIA — Turn Comments Into Viral Scripts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --off-white: #F5F0E8;
+      --ink:       #1A1A18;
+      --lime:      #C8F135;
+      --coral:     #FF5C3A;
+      --warm-gray: #E2DDD4;
+      --muted:     #7A7570;
+      --card-bg:   #FFFEF9;
+      --page-pad:  clamp(1.5rem, 4vw, 4rem);
+      --content-max: 1200px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-hand:    'Caveat', cursive;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--off-white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem var(--page-pad);
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    .nav-logo-sub {
+      font-family: var(--font-hand);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: var(--coral);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--ink) !important;
+      color: var(--lime) !important;
+      padding: 0.5rem 1.2rem !important;
+      border-radius: 2px;
+      font-weight: 700 !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--coral) !important; color: var(--off-white) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--ink);
+      border-radius: 1px;
+      transition: all 0.3s;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn-primary {
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover {
+      background: var(--coral);
+      color: var(--off-white);
+      transform: translate(-2px, -2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.9rem 1.5rem;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: var(--off-white);
+      transform: translate(2px, 2px);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      align-items: center;
+      padding: 7rem var(--page-pad) 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(10rem, 20vw, 20rem);
+      color: var(--warm-gray);
+      opacity: 0.45;
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+    .hero-right { position: relative; z-index: 2; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--lime);
+      color: var(--ink);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      transform: rotate(-0.8deg);
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 8vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.6rem;
+    }
+    .hero-title .accent { color: var(--coral); display: block; }
+
+    .hero-hand {
+      font-family: var(--font-hand);
+      font-size: 1.6rem;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      display: block;
+      transform: rotate(-1deg);
+      margin-left: 0.2rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #3D3A35;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-input-row {
+      display: flex;
+      gap: 0;
+      margin-bottom: 1.2rem;
+    }
+    .hero-input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      border: 1.5px solid var(--ink);
+      border-right: none;
+      border-radius: 2px 0 0 2px;
+      background: var(--card-bg);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .hero-input:focus { border-color: var(--coral); }
+    .hero-input::placeholder { color: var(--muted); }
+    .hero-input-btn {
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.4rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 0 2px 2px 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .hero-input-btn:hover { background: var(--coral); border-color: var(--coral); }
+
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-stars { color: #C9A84C; font-size: 14px; }
+
+    .hero-dashboard {
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.4rem;
+      box-shadow: 8px 12px 0 0 var(--ink);
+      max-width: 420px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--warm-gray);
+    }
+
+    .hero-dashboard-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .hero-dashboard-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+
+    .hero-dashboard-badge {
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .hero-dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-dashboard-card {
+      background: var(--off-white);
+      border: 1px solid var(--warm-gray);
+      border-radius: 3px;
+      padding: 0.9rem;
+    }
+
+    .hero-dash-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-dash-stat {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-dash-bar {
+      height: 5px;
+      background: var(--warm-gray);
+      border-radius: 0;
+    }
+
+    .hero-dash-bar-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 0;
+    }
+
+    .hero-mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 36px;
+      margin-top: 0.35rem;
+    }
+
+    .hero-mini-bar {
+      flex: 1;
+      background: var(--ink);
+      border-radius: 1px 1px 0 0;
+    }
+
+    .hero-insight {
+      background: var(--ink);
+      color: var(--off-white);
+      border-radius: 3px;
+      padding: 0.9rem;
+    }
+
+    .hero-insight-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-insight p {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #E8E5DD;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-insight strong { color: var(--lime); }
+
+    .hero-insight-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .hero-chip {
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── Hero dashboard preview ── */
+    .hero-dashboard {
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 1.4rem;
+      box-shadow: 8px 10px 0 var(--ink);
+      max-width: 420px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .hero-dashboard-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .hero-dashboard-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .hero-dashboard-badge {
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .hero-dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero-stat {
+      background: var(--off-white);
+      border: 1px solid var(--warm-gray);
+      border-radius: 3px;
+      padding: 0.8rem;
+    }
+    .hero-stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .hero-stat-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--coral);
+      line-height: 1;
+    }
+    .hero-stat-bar {
+      height: 4px;
+      background: var(--warm-gray);
+      margin-top: 0.45rem;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .hero-stat-bar-fill {
+      height: 100%;
+      background: var(--ink);
+    }
+    .hero-mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 34px;
+      margin-top: 0.45rem;
+    }
+    .hero-mini-bars span {
+      display: block;
+      width: 6px;
+      background: var(--ink);
+      border-radius: 1px 1px 0 0;
+    }
+    .hero-dashboard-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 0.8rem;
+    }
+    .hero-comment-summary {
+      background: var(--off-white);
+      border: 1px solid var(--warm-gray);
+      border-radius: 3px;
+      padding: 0.8rem;
+      font-size: 0.7rem;
+      color: var(--ink);
+    }
+    .hero-summary-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .hero-summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.3rem;
+    }
+    .hero-story-preview {
+      background: var(--ink);
+      border-radius: 4px;
+      padding: 0.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--off-white);
+    }
+    .hero-story-preview::before {
+      content: 'GIA';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+    .hero-story-handle {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--lime);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-story-score {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--coral);
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-story-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #666;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-story-note {
+      font-size: 0.6rem;
+      color: #888;
+      margin-top: 0.4rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-dashboard-note {
+      font-family: var(--font-hand);
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+      transform: rotate(-1deg);
+    }
+
+    /* Floating pills */
+    .float-pill {
+      position: absolute;
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--ink);
+      white-space: nowrap;
+      z-index: 3;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .fp-1 { top: -12px; left: -10px; color: var(--coral); animation: floatPill 3.5s ease-in-out infinite; }
+    .fp-2 { bottom: 60px; right: -20px; color: var(--ink); animation: floatPill 3.5s ease-in-out 1.2s infinite; }
+    @keyframes floatPill {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+
+    /* ============================================================
+       MARQUEE
+    ============================================================ */
+    .marquee-wrap {
+      background: var(--ink);
+      padding: 1rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--off-white);
+      padding: 0 2rem;
+      flex-shrink: 0;
+    }
+    .marquee-item.lime { color: var(--lime); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTIONS
+    ============================================================ */
+    .section {
+      padding: 6rem var(--page-pad);
+      position: relative;
+    }
+
+    .section > *:not(.features-bg-glyph):not(.doodle-circle) {
+      max-width: var(--content-max);
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+    .section-alt {
+      background: var(--warm-gray);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .section-dark {
+      background: var(--ink);
+      color: var(--off-white);
+      border-top: 1.5px solid var(--ink);
+    }
+    .section-lime {
+      background: var(--lime);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .section-label {
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      color: var(--coral);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ============================================================
+       FEATURES GRID
+    ============================================================ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+      position: relative;
+      z-index: 2;
+    }
+    .feature-card {
+      border: 1.5px solid #2A2A27;
+      border-radius: 4px;
+      padding: 1.8rem;
+      background: #1A1A18;
+      transition: border-color 0.25s, transform 0.2s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      border-color: var(--lime);
+      transform: translateY(-4px);
+    }
+    .feature-card:nth-child(2) { margin-top: 2rem; }
+    .feature-card:nth-child(4) { margin-top: -1.5rem; }
+    .feature-card:nth-child(6) { margin-top: 1rem; }
+
+    .feature-icon {
+      width: 40px; height: 40px;
+      border-radius: 3px;
+      background: var(--lime);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+    }
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--off-white);
+    }
+    .feature-desc {
+      font-size: 0.83rem;
+      color: #888;
+      line-height: 1.65;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      border: 1px solid var(--coral);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .features-bg-glyph {
+      position: absolute;
+      right: -2rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 28rem;
+      color: #ffffff05;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ============================================================
+       DASHBOARD PREVIEW
+    ============================================================ */
+    .dashboard-preview {
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 2.5rem;
+      background: var(--card-bg);
+      box-shadow: 6px 6px 0 var(--ink);
+      margin-top: 3rem;
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--warm-gray);
+    }
+    .dashboard-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .dashboard-badge {
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .dashboard-card {
+      background: var(--off-white);
+      border: 1px solid var(--warm-gray);
+      border-radius: 3px;
+      padding: 1.4rem;
+    }
+    .dash-stat {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .dash-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+    .dash-bar {
+      height: 5px;
+      background: var(--warm-gray);
+      border-radius: 0;
+      margin-top: 10px;
+    }
+    .dash-bar-fill {
+      height: 100%;
+      background: var(--ink);
+      transition: width 1.2s ease;
+    }
+    .dash-mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 52px;
+      margin-top: 10px;
+    }
+    .dash-mini-bar {
+      flex: 1;
+      background: var(--ink);
+      border-radius: 1px 1px 0 0;
+      transition: height 0.7s ease;
+    }
+    .dash-comment-list {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dash-comment-list div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dash-comment-list strong { font-weight: 700; }
+
+    /* ============================================================
+       HOW IT WORKS — steps
+    ============================================================ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+    .step-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.8rem;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .step-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .step-card:nth-child(2) {
+      margin-top: 1.8rem;
+      background: var(--ink);
+      color: var(--off-white);
+    }
+    .step-card:nth-child(3) { margin-top: 0.6rem; }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--lime);
+      margin-bottom: 0.8rem;
+    }
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .step-desc {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .step-card:nth-child(2) .step-desc { color: #999; }
+
+    /* ============================================================
+       INPUT FORM
+    ============================================================ */
+    .form-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 2.5rem;
+      background: var(--card-bg);
+      box-shadow: 6px 6px 0 var(--ink);
+      margin-top: 3rem;
+    }
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .input-full { grid-column: 1 / -1; }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input-group label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .input-group input,
+    .input-group select {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      background: var(--off-white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-group input:focus,
+    .input-group select:focus { border-color: var(--coral); }
+    .input-group input::placeholder { color: var(--muted); }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .testimonial-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .testimonial-card:nth-child(2) { margin-top: 1.5rem; }
+    .testimonial-stars { color: #C9A84C; font-size: 13px; margin-bottom: 1rem; }
+    .testimonial-quote {
+      font-size: 0.88rem;
+      color: var(--ink);
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-author { font-weight: 700; font-size: 0.9rem; }
+    .testimonial-handle { font-size: 0.75rem; color: var(--muted); }
+    .testimonial-metric {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-top: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .pricing-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .pricing-card.featured {
+      background: var(--ink);
+      color: var(--off-white);
+    }
+    .pricing-card.featured .pricing-price { color: var(--lime); }
+    .pricing-badge {
+      position: absolute;
+      top: -14px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--coral);
+      color: var(--off-white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .pricing-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .pricing-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .pricing-card.featured .pricing-desc { color: #888; }
+    .pricing-price {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--coral);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price span { font-size: 1.2rem; color: var(--muted); font-family: var(--font-body); }
+    .pricing-features {
+      list-style: none;
+      margin: 1.4rem 0 1.8rem;
+    }
+    .pricing-features li {
+      padding: 7px 0;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--warm-gray);
+    }
+    .pricing-card.featured .pricing-features li { border-color: #2A2A27; }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--lime);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq-list {
+      margin: 3rem auto 0;
+      max-width: 800px;
+    }
+    .faq-item { border-bottom: 1.5px solid var(--ink); }
+    .faq-question {
+      width: 100%;
+      padding: 1.4rem 0;
+      text-align: left;
+      background: none;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--coral); }
+    .faq-icon {
+      font-size: 1.6rem;
+      color: var(--coral);
+      flex-shrink: 0;
+      margin-left: 1rem;
+      transition: transform 0.3s;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding-bottom: 1.2rem; }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .cta-section {
+      padding: 8rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '✦';
+      position: absolute;
+      top: 3rem; left: 3rem;
+      font-size: 1.5rem;
+      color: var(--coral);
+      opacity: 0.4;
+    }
+    .cta-section::after {
+      content: '✦';
+      position: absolute;
+      bottom: 3rem; right: 3rem;
+      font-size: 1rem;
+      color: var(--lime);
+      opacity: 0.6;
+    }
+    .cta-hand {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: block;
+      transform: rotate(-1deg);
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+    }
+    .cta-title .outline {
+      -webkit-text-stroke: 2px var(--ink);
+      color: transparent;
+    }
+    .cta-title .hot { color: var(--coral); }
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .cta-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--ink);
+      color: var(--off-white);
+      padding: 3rem var(--page-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1.5px solid var(--ink);
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      color: var(--lime);
+    }
+    .footer-logo-sub {
+      font-family: var(--font-hand);
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 2px;
+    }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: #666;
+      text-decoration: none;
+      margin: 0 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--lime); }
+    .footer-note {
+      font-size: 0.78rem;
+      color: #555;
+      text-align: right;
+    }
+    .footer-note strong { color: var(--lime); }
+
+    /* Decorative dashes */
+    .doodle-circle {
+      position: absolute;
+      border: 2px dashed var(--coral);
+      border-radius: 50%;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding: 6rem var(--page-pad) 4rem; }
+      .phone-frame { display: none; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .feature-card:nth-child(2), .feature-card:nth-child(4), .feature-card:nth-child(6) { margin-top: 0; }
+      .dashboard-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem var(--page-pad); }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: var(--off-white);
+        border-bottom: 1.5px solid var(--ink);
+        padding: 1.5rem;
+        gap: 1.2rem;
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card:nth-child(2), .step-card:nth-child(3) { margin-top: 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .section { padding: 4rem var(--page-pad); }
+    }
+    @media (max-width: 640px) {
+      .hero-input-row { flex-direction: column; }
+      .hero-input { border-right: 1.5px solid var(--ink); border-radius: 2px; }
+      .hero-input-btn { border-radius: 2px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .input-grid { grid-template-columns: 1fr; }
+      .cta-title { font-size: clamp(3rem, 10vw, 5rem); }
+      footer { flex-direction: column; text-align: center; }
+      .footer-note { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">GIA<span class="nav-logo-sub"> by sofi AI</span></a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">features</a></li>
+      <li><a href="#dashboard">dashboard</a></li>
+      <li><a href="#how">how it works</a></li>
+      <li><a href="#pricing">pricing</a></li>
+      <li><a href="#faq">faq</a></li>
+      <li><a href="#input-section" class="nav-cta">get my report</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-bg-text">GIA</div>
+
+    <div class="hero-left">
+      <div class="hero-eyebrow">✦ Now analyzing Philippine creators</div>
+      <h1 class="hero-title">
+        TURN AUDIENCE
+        <span class="accent">SIGNALS INTO</span>
+        VIRAL CONTENT.
+      </h1>
+      <span class="hero-hand">AI that actually reads your content — and tells you what to post next</span>
+      <p class="hero-desc">
+        GIA reads every comment, scores every hook, and tells you exactly what your audience wants you to post next — backed by AI, delivered in 24 hours. no guessing. no fluff. just receipts.
+      </p>
+      <form class="hero-input-row" id="heroHandleForm">
+        <input type="text" class="hero-input" id="heroHandleInput" placeholder="@your_tiktok_handle" autocomplete="off">
+        <button type="submit" class="hero-input-btn">Analyze My TikTok ✦</button>
+      </form>
+      <div class="hero-social-proof">
+        <div class="hero-stars">★★★★★</div>
+        <p style="font-size:0.82rem;color:var(--muted);"><strong style="color:var(--ink);">4.9/5</strong> from 200+ creators</p>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="float-pill fp-1">✦ Hook Score 8.2/10</div>
+      <div class="float-pill fp-2">📈 +93% Above Average</div>
+
+      <div class="hero-dashboard">
+        <div class="hero-dashboard-header">
+          <div>
+            <div class="hero-dashboard-title">@sample_creator · GIA Dashboard</div>
+            <div class="hero-dashboard-sub">Last 30 videos · Updated 2h ago</div>
+          </div>
+          <span class="hero-dashboard-badge">Live</span>
+        </div>
+
+        <div class="hero-dashboard-grid">
+          <div class="hero-dashboard-card">
+            <div class="hero-dash-label">GIA Score</div>
+            <div class="hero-dash-stat">84</div>
+            <div class="hero-dash-bar"><div class="hero-dash-bar-fill" style="width:84%;"></div></div>
+          </div>
+          <div class="hero-dashboard-card">
+            <div class="hero-dash-label">Hook Avg</div>
+            <div class="hero-dash-stat">7.6</div>
+            <div class="hero-mini-chart">
+              <span class="hero-mini-bar" style="height:55%;"></span>
+              <span class="hero-mini-bar" style="height:72%;"></span>
+              <span class="hero-mini-bar" style="height:42%;"></span>
+              <span class="hero-mini-bar" style="height:86%;"></span>
+              <span class="hero-mini-bar" style="height:64%;"></span>
+              <span class="hero-mini-bar" style="height:92%;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-insight">
+          <div class="hero-insight-label">Top Insight</div>
+          <p>Your <strong>myth challenge hooks</strong> drive 2.4x more saves. 14 comments ask the same question.</p>
+          <div class="hero-insight-tags">
+            <span class="hero-chip">Comment intel</span>
+            <span class="hero-chip">Content brief</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE
+  ============================================================ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">hook scoring</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">comment intelligence</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">pattern detection</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">content roadmap</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">account health score</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">shareable story card</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">hook scoring</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">comment intelligence</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">pattern detection</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">content roadmap</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">account health score</span>
+      <span class="marquee-item lime">✦</span>
+      <span class="marquee-item">shareable story card</span>
+      <span class="marquee-item lime">✦</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FEATURES
+  ============================================================ -->
+  <section class="section section-dark reveal" id="features">
+    <div class="features-bg-glyph">G</div>
+    <span class="section-label" style="color:var(--lime);">// what GIA actually does</span>
+    <h2 class="section-title" style="color:var(--off-white);">she doesn't just<br>look at <em style="font-family:var(--font-hand);color:var(--coral);font-style:normal;font-size:0.85em;">numbers.</em></h2>
+    <p class="section-sub" style="color:#888;max-width:500px;">GIA goes deeper than any analytics tool. she reads your comments, scores your hooks, and turns audience signals into your next content brief.</p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">H</div>
+        <div class="feature-title">Hook Scoring</div>
+        <div class="feature-desc">every video gets a hook score out of 10 with a breakdown of why it worked (or didn't) — and exactly how to rewrite it.</div>
+        <span class="feature-tag">per video</span>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">C</div>
+        <div class="feature-title">Comment Intelligence</div>
+        <div class="feature-desc">GIA categorizes every comment — validation, content requests, questions, objections — and turns them into your next content brief.</div>
+        <span class="feature-tag">full analysis</span>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">P</div>
+        <div class="feature-title">Performance Patterns</div>
+        <div class="feature-desc">which hook types get you saves? what triggers shares? GIA finds patterns across all your videos, not just the viral ones.</div>
+        <span class="feature-tag">cross-video</span>
+      </div>
+      <div class="feature-card reveal reveal-d1">
+        <div class="feature-icon">5</div>
+        <div class="feature-title">Content Roadmap</div>
+        <div class="feature-desc">5 ready-to-film video ideas — complete with hook scripts — pulled directly from what your audience is asking for.</div>
+        <span class="feature-tag">with scripts</span>
+      </div>
+      <div class="feature-card reveal reveal-d2">
+        <div class="feature-icon">A</div>
+        <div class="feature-title">GIA Account Score</div>
+        <div class="feature-desc">one number that captures your account health — hooks, save rate, comment quality, consistency — track it over time.</div>
+        <span class="feature-tag">health score</span>
+      </div>
+      <div class="feature-card reveal reveal-d3">
+        <div class="feature-icon">S</div>
+        <div class="feature-title">Shareable Story Card</div>
+        <div class="feature-desc">a ready-to-post Instagram story card with your GIA score. your audience will want one too — that's the point.</div>
+        <span class="feature-tag">shareable</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DASHBOARD
+  ============================================================ -->
+  <section class="section reveal" id="dashboard">
+    <div class="doodle-circle" style="width:180px;height:180px;top:-40px;right:8%;"></div>
+    <span class="section-label">// your dashboard</span>
+    <h2 class="section-title">not just a PDF.<br>a <em style="font-family:var(--font-hand);color:var(--coral);font-style:normal;">live dashboard</em><br>that grows with you.</h2>
+    <p class="section-sub">every analysis feeds into your personal GIA dashboard — interactive charts, trend tracking, and actionable insights you can filter, sort, and explore.</p>
+
+    <div class="dashboard-preview reveal" id="dashboardPreview">
+      <div class="dashboard-header">
+        <div class="dashboard-title">@creator_name · GIA DASHBOARD</div>
+        <span class="dashboard-badge">● LIVE — Updated 2h ago</span>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dashboard-card" style="text-align:center;">
+          <div class="dash-label">GIA Account Score</div>
+          <div class="dash-stat">84</div>
+          <div class="dash-bar"><div class="dash-bar-fill" style="width:84%;"></div></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dash-label">Hook Score Trend</div>
+          <div class="dash-mini-chart">
+            <div class="dash-mini-bar" style="height:60%;"></div>
+            <div class="dash-mini-bar" style="height:80%;"></div>
+            <div class="dash-mini-bar" style="height:45%;"></div>
+            <div class="dash-mini-bar" style="height:90%;"></div>
+            <div class="dash-mini-bar" style="height:70%;"></div>
+            <div class="dash-mini-bar" style="height:95%;"></div>
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dash-label">Comment Categories</div>
+          <div class="dash-comment-list">
+            <div><span>💬 Content Requests</span><strong>41%</strong></div>
+            <div><span>✅ Validation</span><strong>28%</strong></div>
+            <div><span>❓ Questions</span><strong>19%</strong></div>
+            <div><span>⚠️ Objections</span><strong>12%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+  ============================================================ -->
+  <section class="section section-alt reveal" id="how">
+    <span class="section-label">// how it works</span>
+    <h2 class="section-title">three steps.<br>one honest report.</h2>
+
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-d1">
+        <div class="step-num">01</div>
+        <div class="step-title">Drop Your Handle</div>
+        <div class="step-desc">give GIA your TikTok username and tell us about your content goals, niche, and posting habits.</div>
+      </div>
+      <div class="step-card reveal reveal-d2">
+        <div class="step-num">02</div>
+        <div class="step-title">GIA Gets to Work</div>
+        <div class="step-desc">she pulls your videos, comments, and metrics — scores every hook, reads every comment, and identifies patterns.</div>
+      </div>
+      <div class="step-card reveal reveal-d3">
+        <div class="step-num">03</div>
+        <div class="step-title">You Get the Receipts</div>
+        <div class="step-desc">your interactive dashboard goes live in 24 hours, plus a downloadable PDF with your scorecard, video breakdowns, and 5 content briefs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INPUT FORM
+  ============================================================ -->
+  <section class="section reveal" id="input-section">
+    <span class="section-label">// get your report</span>
+    <h2 class="section-title">ready to know what<br>your audience <em style="font-family:var(--font-hand);color:var(--coral);font-style:normal;">actually</em> wants?</h2>
+    <p class="section-sub">fill in the details below and GIA will deliver your full analysis within 24 hours — complete with a live dashboard and downloadable report.</p>
+
+    <div class="form-card reveal">
+      <form id="giaForm" onsubmit="handleSubmit(event)">
+        <div class="input-grid">
+          <div class="input-group">
+            <label>TikTok Handle *</label>
+            <input type="text" id="tiktokHandle" placeholder="@yourusername" required>
+          </div>
+          <div class="input-group">
+            <label>Number of Videos *</label>
+            <select id="videoCount" required>
+              <option value="">Select...</option>
+              <option value="10">Last 10 videos</option>
+              <option value="20">Last 20 videos</option>
+              <option value="30">Last 30 videos</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Primary Content Goal</label>
+            <select id="contentGoal">
+              <option value="">Select...</option>
+              <option value="growth">Follower Growth</option>
+              <option value="engagement">Engagement</option>
+              <option value="sales">Sales / Conversions</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Content Niche</label>
+            <input type="text" id="niche" placeholder="e.g., Business, Fashion, Food">
+          </div>
+          <div class="input-group">
+            <label>How Often Do You Post?</label>
+            <select id="postFreq">
+              <option value="">Select...</option>
+              <option value="daily">Daily</option>
+              <option value="few_week">3–4 times/week</option>
+              <option value="weekly">Once a week</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Competitor Handle (optional)</label>
+            <input type="text" id="competitorHandle" placeholder="@competitor_handle">
+          </div>
+          <div class="input-group input-full">
+            <button type="submit" class="btn-primary" style="width:100%;text-align:center;justify-content:center;font-size:1rem;padding:1rem;">
+              Submit &amp; Get My Report ✦
+            </button>
+          </div>
+        </div>
+      </form>
+      <div id="formSuccess" style="display:none;text-align:center;padding:3rem 1.5rem;">
+        <div style="font-family:var(--font-display);font-size:5rem;color:var(--lime);line-height:1;">GIA<br><span style="color:var(--coral);">GOT IT.</span></div>
+        <p style="font-family:var(--font-hand);font-size:1.3rem;color:var(--muted);margin-top:1rem;">she's analyzing your account now. your dashboard + report will be ready within 24 hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section class="section section-alt reveal" id="testimonials">
+    <span class="section-label">// what creators say</span>
+    <h2 class="section-title">don't take<br><em style="font-family:var(--font-hand);color:var(--coral);font-style:normal;">our</em> word for it.</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-d1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"GIA told me my comments were basically a group therapy session… I filmed the recommended video and it hit 280K views."</p>
+        <p class="testimonial-author">Marco R.</p>
+        <p class="testimonial-handle">@marco_creates</p>
+        <span class="testimonial-metric">📈 +320% Engagement</span>
+      </div>
+      <div class="testimonial-card reveal reveal-d2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"I cut to 3x a week with strategy and my saves tripled. I actually know what to post now instead of guessing."</p>
+        <p class="testimonial-author">Jamie L.</p>
+        <p class="testimonial-handle">@jamielearns</p>
+        <span class="testimonial-metric">🚀 2K → 15K Followers</span>
+      </div>
+      <div class="testimonial-card reveal reveal-d3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">"Hook scoring alone is worth it — my average view duration jumped 40% after the first week."</p>
+        <p class="testimonial-author">Sofia T.</p>
+        <p class="testimonial-handle">@sofia_eats</p>
+        <span class="testimonial-metric">⏱️ +40% Watch Time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRICING
+  ============================================================ -->
+  <section class="section section-lime reveal" id="pricing">
+    <span class="section-label" style="color:var(--ink);opacity:0.55;">// pricing</span>
+    <h2 class="section-title">honest reports.<br>honest prices.</h2>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal reveal-d1">
+        <h3 class="pricing-name">Starter</h3>
+        <p class="pricing-desc">One-time deep dive.</p>
+        <div class="pricing-price">₱3,500</div>
+        <ul class="pricing-features">
+          <li>10 video analysis</li>
+          <li>Hook scoring breakdown</li>
+          <li>3 ready-to-film video ideas</li>
+          <li>PDF report</li>
+        </ul>
+        <a href="#input-section" class="btn-primary" style="width:100%;text-align:center;display:block;">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured reveal reveal-d2">
+        <span class="pricing-badge">Most Popular</span>
+        <h3 class="pricing-name">Deep Dive</h3>
+        <p class="pricing-desc">Full analysis + dashboard.</p>
+        <div class="pricing-price">₱6,500</div>
+        <ul class="pricing-features">
+          <li>30 video analysis</li>
+          <li>Full hook + comment intel</li>
+          <li>5 ready-to-film ideas</li>
+          <li>Live dashboard access</li>
+          <li>Shareable story card</li>
+        </ul>
+        <a href="#input-section" class="btn-primary" style="width:100%;text-align:center;display:block;">Get Started</a>
+      </div>
+
+      <div class="pricing-card reveal reveal-d3">
+        <h3 class="pricing-name">Monthly</h3>
+        <p class="pricing-desc">Ongoing strategy.</p>
+        <div class="pricing-price">₱12,000<span>/mo</span></div>
+        <ul class="pricing-features">
+          <li>Weekly mini-reports</li>
+          <li>Monthly deep dive</li>
+          <li>Priority turnaround</li>
+          <li>1:1 strategy calls</li>
+        </ul>
+        <a href="#input-section" class="btn-primary" style="width:100%;text-align:center;display:block;">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+  ============================================================ -->
+  <section class="section reveal" id="faq">
+    <span class="section-label">// faq</span>
+    <h2 class="section-title">you've got questions.<br><em style="font-family:var(--font-hand);color:var(--coral);font-style:normal;">we've got answers.</em></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How is GIA different from TikTok Analytics?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">GIA reads between the lines — scores hooks, categorises comments, and tells you what to post next. TikTok Analytics tells you what happened. GIA tells you what to do about it.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is my data private?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes — we only access public TikTok data visible to anyone (videos, comments, metrics). we never ask for your password or any private credentials.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How long does it take?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Most reports arrive within 24 hours of submission. Monthly subscribers get priority turnaround and are typically done within 12 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          PDF or dashboard — which do I get?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Both! Every report includes an interactive dashboard you can explore anytime, plus a downloadable PDF for offline reference or sharing with your team.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What if I'm a small creator with under 1K followers?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">GIA works best with creators who have at least 10 recent videos with public comments. even smaller accounts gain huge value from hook scoring and the content brief feature.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FINAL CTA
+  ============================================================ -->
+  <section class="cta-section reveal">
+    <span class="cta-hand">your audience is already telling you what to post.</span>
+    <h2 class="cta-title">
+      <span class="outline">GIA</span> just reads<br>the <span class="hot">signals.</span>
+    </h2>
+    <div class="cta-actions">
+      <a href="#input-section" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">Analyze My TikTok Now ✦</a>
+      <a href="#features" class="btn-ghost" style="font-size:1rem;padding:1rem 2rem;">See All Features</a>
+    </div>
+    <p class="cta-note">no guessing. no fluff. just receipts — in 24 hours.</p>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div>
+      <div class="footer-logo">GIA</div>
+      <div class="footer-logo-sub">Generative Influencer Analyst · by sofi AI</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-note">
+      Powered by <strong>SOFI AI</strong> · © 2025<br>
+      <span style="color:#444;">built with ✦ for Filipino creators</span>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger ──
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // ── Hero handle redirect ──
+    const heroForm = document.getElementById('heroHandleForm');
+    const heroInput = document.getElementById('heroHandleInput');
+    if (heroForm && heroInput) {
+      heroForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawHandle = heroInput.value.trim();
+        if (!rawHandle) {
+          heroInput.style.borderColor = 'var(--coral)';
+          heroInput.focus();
+          return;
+        }
+        const handle = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+        const targetUrl = new URL('gia_freemium_prototype.html', window.location.href);
+        targetUrl.searchParams.set('handle', handle);
+        window.location.href = targetUrl.toString();
+      });
+      heroInput.addEventListener('input', () => {
+        heroInput.style.borderColor = 'var(--ink)';
+      });
+    }
+
+    // ── Scroll reveal ──
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // ── Dashboard animation ──
+    const dbObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.dash-bar-fill').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0%';
+          bar.style.transition = 'none';
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            bar.style.transition = 'width 1.2s ease';
+            bar.style.width = w;
+          }));
+        });
+        entry.target.querySelectorAll('.dash-mini-bar').forEach((bar, i) => {
+          const h = bar.style.height;
+          bar.style.height = '0%';
+          bar.style.transition = 'none';
+          setTimeout(() => {
+            bar.style.transition = 'height 0.6s ease';
+            bar.style.height = h;
+          }, 200 + i * 70);
+        });
+        dbObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.3 });
+    const dp = document.getElementById('dashboardPreview');
+    if (dp) dbObs.observe(dp);
+
+    // ── FAQ ──
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // ── Form ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('giaForm');
+      const success = document.getElementById('formSuccess');
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        form.style.display = 'block';
+        success.style.display = 'none';
+        form.reset();
+      }, 5000);
+    }
+
+    // ── Hero BG parallax ──
+    const bgText = document.querySelector('.hero-bg-text');
+    if (bgText) {
+      window.addEventListener('scroll', () => {
+        bgText.style.transform = `translate(-50%, calc(-50% + ${window.scrollY * 0.12}px))`;
+      }, { passive: true });
+    }
+
+    // ── Marquee pause on hover ──
+    const track = document.querySelector('.marquee-track');
+    if (track) {
+      track.parentElement.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+      track.parentElement.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+    }
+  </script>
+</body>
+</html>
